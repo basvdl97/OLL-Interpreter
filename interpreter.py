@@ -1,3 +1,4 @@
+#added lowercase, so ur welcome
 import sys
 
 # read arguments
@@ -36,22 +37,22 @@ for line in program_lines:
     token_counter += 1
 
     # handle each opcode
-    if opcode == "PUSH":
+    if opcode == "PUSH" or opcode == "push":
         # expecting a number
         number = int(parts[1])
         program.append(number)
         token_counter += 1
-    elif opcode == "PRINT":
+    elif opcode == "PRINT" or opcode == "print":
         # parse string literal
         string_literal = ' '.join(parts[1:])[1:-1]
         program.append(string_literal)
         token_counter += 1
-    elif opcode == "JUMP.EQ.0":
+    elif opcode == "JUMP.EQ.0" or opcode == "jump.eq.0":
         # read label
         label = parts[1]
         program.append(label)
         token_counter += 1
-    elif opcode == "JUMP.GT.0":
+    elif opcode == "JUMP.GT.0" or opcode == "jump.gt.0":
         # read label
         label = parts[1]
         program.append(label)
@@ -84,39 +85,39 @@ class Stack:
 pc = 0
 stack = Stack(256)
 
-while program[pc] != "HALT":
+while program[pc] != "HALT" or program[pc] != "halt":
     opcode = program[pc]
     pc += 1
 
-    if opcode == "PUSH":
+    if opcode == "PUSH" or opcode == "push":
         number = program[pc]
         pc += 1
 
         stack.push(number)
-    elif opcode == "POP":
+    elif opcode == "POP" or opcode == "pop":
         stack.pop()
-    elif opcode == "ADD":
+    elif opcode == "ADD" or opcode == "add":
         a = stack.pop()
         b = stack.pop()
         stack.push(a+b)
-    elif opcode == "SUB":
+    elif opcode == "SUB" or opcode == "sub":
         a = stack.pop()
         b = stack.pop()
         stack.push(b-a)
-    elif opcode == "PRINT":
+    elif opcode == "PRINT" or opcode == "print":
         string_literal = program[pc]
         pc += 1
         print(string_literal)
-    elif opcode == "READ":
+    elif opcode == "READ" or opcode == "read":
         number = int(input())
         stack.push(number)
-    elif opcode == "JUMP.EQ.0":
+    elif opcode == "JUMP.EQ.0"  or opcode == "jump.eq.0":
         number = stack.top()
         if number == 0:
             pc = label_tracker[program[pc]]
         else:
             pc += 1
-    elif opcode == "JUMP.GT.0":
+    elif opcode == "JUMP.GT.0" or opcode == "jump.gt.0":
         number = stack.top()
         if number > 0:
             pc = label_tracker[program[pc]]
